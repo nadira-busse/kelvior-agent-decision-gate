@@ -221,7 +221,7 @@ outputs/
 
 Those files show what the Decision Gate produced during testing.
 
-They are useful for portfolio review and regression comparison.
+They are useful for portfolio review and for comparing assessment behavior across the stored test cases.
 
 They are not part of the Foundry IQ source set.
 

@@ -104,6 +104,22 @@ They are assessment examples from a synthetic environment, not compliance certif
 
 ---
 
+## Current limitations
+
+Kelvior is a completed portfolio MVP, not a production governance system.
+
+The current repository preserves the architecture, instruction, synthetic evidence sources, agent definitions and Evidence Packs used during the Microsoft Foundry implementation and testing.
+
+Known limitations:
+
+- the stored Evidence Packs are generated assessment examples, and some do not follow every strict wording or structural rule in the current instruction exactly;
+- the Finance test case contains a declared-versus-actual risk distinction in the YAML fixture that is simplified in the retrievable Markdown evidence, so that specific mandatory-block rule is not independently exercised by the stored assessment;
+- the original Microsoft Foundry environment is no longer running, so the repository can be inspected and recreated, but the historical runtime cannot be revalidated directly.
+
+The substantive verdict logic, scoring model and evidence-to-risk reasoning were validated during the MVP work. Further development would focus on stronger regression evaluation of generated Evidence Packs and broader validation of edge-case decision rules before treating the system as production-ready.
+
+---
+
 ## Architecture
 
 The system is designed as a reasoning gate that bases its assessment on retrieved and traceable evidence.
@@ -290,7 +306,7 @@ Replace `[AGENT NAME]` with one of the assessed agents:
 
 6. Review the generated Agent Deployment Evidence Pack.
 
-Sample outputs are available in `outputs/` if you want to inspect the expected assessment format without running the agent.
+Sample outputs are available in `outputs/` if you want to inspect example assessment results without running the agent.
 
 ---
 
