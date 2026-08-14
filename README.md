@@ -424,7 +424,3 @@ This project is independent and is not affiliated with, endorsed by or certified
 ## Author
 
 **Nadira Büsse**
-
-I build portfolio projects around AI systems, agent workflows, context infrastructure and responsible deployment decisions.
-
-[LinkedIn](https://www.linkedin.com/in/nadirabusse)
