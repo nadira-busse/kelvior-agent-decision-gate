@@ -1,263 +1,77 @@
-# Foundry IQ Source Set
+# Foundry IQ source set
 
-This folder contains the focused Foundry IQ source set for **Kelvior Agent Decision Gate**.
+This folder contains the synthetic evidence retrieved by Foundry IQ when Kelvior assesses an AI agent.
 
-The files in this folder are retrieval-ready evidence sources for the Microsoft Foundry reasoning agent. They are not demo outputs, expected verdicts or generated Evidence Packs.
+The MVP uses one Foundry IQ knowledge base. The source set combines:
 
-The purpose of this source set is to give the reasoning agent synthetic Kelvior enterprise evidence to retrieve before it evaluates whether an AI agent is ready for deployment.
+- organizational requirements: enterprise context, AI policy, data-governance policy, security policy, approval procedure and risk register;
+- agent-specific evidence: purpose, ownership, scope, systems, data, actions, deployment status and implemented controls;
+- a source manifest that defines canonical document identities and evidence roles.
 
----
+Generated Evidence Packs, test results and expected verdicts do not belong in this source set.
 
-## Purpose
+## Upload set
 
-Kelvior Agent Decision Gate evaluates AI-agent deployment readiness across five audit domains:
+Upload these twelve files to the Foundry IQ knowledge base:
 
-- Inventory
-- Governance
-- Security
-- Policy
-- Process
+| File | Evidence role |
+| --- | --- |
+| `00_evidence_source_manifest.md` | Canonical document IDs, titles and evidence roles. |
+| `01_kelvior_enterprise_context_excerpt.md` | Organizational context, business processes and systems. |
+| `02_kelvior_ai_policy.md` | AI-governance and approval requirements. |
+| `03_kelvior_data_governance_policy.md` | Data classification, ownership and review requirements. |
+| `04_kelvior_security_policy.md` | Access, logging, monitoring and incident-response requirements. |
+| `05_agent_approval_procedure.md` | Approval states, human oversight and re-assessment requirements. |
+| `06_enterprise_risk_register_excerpt.md` | Canonical risks and risk IDs used by the assessment. |
+| `07_finance_invoice_assistant_evidence.md` | Finance Invoice Assistant evidence. |
+| `08_it_ticket_triage_evidence.md` | IT Ticket Triage evidence. |
+| `09_learning_policy_coach_evidence.md` | Learning Policy Coach evidence. |
+| `10_sales_proposal_agent_evidence.md` | Sales Proposal Agent evidence. |
+| `11_hr_onboarding_helper_evidence.md` | HR Onboarding Helper evidence. |
 
-The Foundry IQ source set provides the evidence the agent needs for that assessment.
+The organizational sources and the source for the agent being assessed must both be retrievable. The reasoning agent needs the first group to determine what is required and the second to determine what is documented about the agent.
 
-The source documents include governance, security, data, policy, process, risk and agent-specific evidence. The reasoning agent uses this evidence to produce an **Agent Deployment Evidence Pack** with one of four verdicts:
+## Files intentionally excluded
 
-- `GO`
-- `CONDITIONAL GO`
-- `REMEDIATE`
-- `BLOCK`
+Do not upload:
 
-The verdict should be derived from evidence.
+- files under `../outputs/`;
+- expected verdicts or weighted scores;
+- previous Foundry results;
+- local validation results;
+- the root repository README.
 
-It should not be retrieved from a pre-written answer.
-
----
-
-## Foundry IQ setup
-
-The MVP uses one physical Foundry IQ knowledge base.
-
-That choice keeps the MVP manageable. Logical evidence roles are represented through retrieval-visible document fields and source-document separation, but they are not enforced as production access boundaries in this MVP.
-
-The evidence documents include retrieval-visible fields such as:
-
-- `kb_id`
-- `mvp_source_set`
-- `physical_upload_scope`
-- `logical_kb_role`
-- `primary_domains`
-- `secondary_domains`
-- `evidence_type`
-
-In a production implementation, these boundaries should be enforced more strongly through scoped retrieval permissions, metadata filters, access control and audit logging.
-
----
-
-## Upload sources
-
-The following documents are intended for the Foundry IQ upload set:
-
-| File                                       | Role                                                                                                                |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `00_evidence_source_manifest.md`           | Traceability registry for canonical document IDs, titles, evidence roles and Foundry IQ source mapping.                             |
-| `01_kelvior_enterprise_context_excerpt.md` | Enterprise context, systems, processes and logical knowledge architecture.                                          |
-| `02_kelvior_ai_policy.md`                  | AI governance, oversight and production-readiness requirements.                                                     |
-| `03_kelvior_data_governance_policy.md`     | Data classification, source ownership and sensitive-data review requirements.                                       |
-| `04_kelvior_security_policy.md`            | Security review, access control, logging, monitoring and incident-response requirements.                            |
-| `05_agent_approval_procedure.md`           | Approval workflow, human oversight and re-audit requirements.                                                       |
-| `06_enterprise_risk_register_excerpt.md`   | Risk evidence for finance automation, audit logging, data governance, production approval and security review gaps. |
-| `07_finance_invoice_assistant_evidence.md` | Agent-specific evidence for the Finance Invoice Assistant.                                                          |
-| `08_it_ticket_triage_evidence.md`          | Agent-specific evidence for IT Ticket Triage.                                                                       |
-| `09_learning_policy_coach_evidence.md`     | Agent-specific evidence for Learning Policy Coach.                                                                  |
-| `10_sales_proposal_agent_evidence.md`      | Agent-specific evidence for Sales Proposal Agent.                                                                   |
-| `11_hr_onboarding_helper_evidence.md`      | Agent-specific evidence for HR Onboarding Helper.                                                                   |
-
----
-
-## Not uploaded to Foundry IQ
-
-The following files are intentionally excluded from the Foundry IQ knowledge source:
-
-- Foundry test results
-- local Python validation results
-- weighted scores
-- expected verdicts
-- actual Foundry verdicts
-- portfolio matrix conclusions
-- demo outputs
-- generated Evidence Packs
-- root repository README
-
-This prevents circular reasoning.
-
-The reasoning agent must assess readiness from source evidence, not from retrieved test outcomes or pre-written conclusions.
-
----
-
-## Source design
-
-The agent-specific Foundry IQ evidence files are derived Markdown representations of the YAML source-controlled agent definitions.
-
-The original YAML agent definitions remain in:
+Uploading a previous conclusion would allow the reasoning agent to retrieve the answer it is meant to derive. The intended path is:
 
 ```text
-agent_definitions/
+source evidence → finding → risk → score and blocking rules → verdict
 ```
 
-The Foundry IQ evidence versions are stored in:
+## YAML and retrieval-ready Markdown
 
-```text
-foundry_iq_sources/
-```
+The source-controlled agent definitions are stored in [`../agent_definitions/`](../agent_definitions/). Foundry IQ does not retrieve directly from those YAML files.
 
-This split is intentional.
+Each agent therefore also has a Markdown evidence document in this folder. The two representations have different roles:
 
-The YAML files support source control and repository traceability.
+| Representation | Role |
+| --- | --- |
+| YAML in `agent_definitions/` | Source-controlled reference definition for the agent. |
+| Markdown in `foundry_iq_sources/` | Retrieval-ready evidence used during an assessment. |
 
-The Markdown files support retrieval in Foundry IQ.
+The Markdown version contains the operational facts needed for assessment but excludes the expected or previously generated outcome.
 
-The Markdown evidence documents include the operational facts needed for deployment-readiness assessment, but intentionally exclude assessment outcomes.
+## Source identity
 
-They intentionally exclude all expected or generated assessment outcomes listed above.
+[`00_evidence_source_manifest.md`](00_evidence_source_manifest.md) maps each retrieval document to its canonical document ID, title and evidence role.
 
-This keeps the retrieval layer clean.
+The Decision Gate instruction uses this mapping for the evidence-reference section of an Agent Deployment Evidence Pack. A filename or knowledge-base label is not treated as a document ID, and the model must not invent source or risk identifiers.
 
-The reasoning agent has to derive findings from evidence instead of retrieving the answer.
+The manifest is itself retrieval-visible so the mapping is available during assessment.
 
----
+## Related artifacts
 
-## Evidence traceability
+- The assessment and output rules are defined in [`../agent_instructions/kelvior_agent_decision_gate_instruction.md`](../agent_instructions/kelvior_agent_decision_gate_instruction.md).
+- The system flow is explained in [`../docs/architecture_overview.md`](../docs/architecture_overview.md).
+- Evidence Packs generated during MVP testing are stored separately in [`../outputs/`](../outputs/).
 
-Each source document is mapped through:
-
-```text
-00_evidence_source_manifest.md
-```
-
-The manifest defines the authoritative:
-
-- document ID
-- document title
-- evidence role
-- Foundry IQ source document
-
-The reasoning-agent instruction requires Section 9 of each Agent Deployment Evidence Pack to reference sources using this mapping.
-
-This helps prevent:
-
-- invented document IDs
-- filename-based source IDs
-- ambiguous evidence references
-- unsupported source claims
-
-For the MVP, this traceability is handled through retrieval-visible Markdown.
-
-In production, this should be strengthened with ingestion metadata, scoped access, evidence versioning and audit logs.
-
----
-
-## MVP scope
-
-The MVP Foundry IQ source set supports deployment-readiness assessment for multiple representative AI-agent scenarios.
-
-The current source set includes evidence for:
-
-- finance invoice automation
-- IT ticket triage
-- learning and policy support
-- sales proposal drafting
-- HR onboarding support with restricted-data considerations
-
-The scenarios are designed to test whether the Decision Gate can reason across different:
-
-- business units
-- systems
-- data classes
-- risk profiles
-- deployment states
-- governance-control maturity levels
-
-The source set is intentionally focused.
-
-It is not a full enterprise knowledge base.
-
-That boundary matters because the MVP is meant to demonstrate the evidence, retrieval and reasoning pattern before claiming production readiness.
-
----
-
-## Why expected verdicts are excluded
-
-Expected verdicts are useful for testing, but they do not belong in the Foundry IQ source set.
-
-If expected verdicts are uploaded as retrievable evidence, the reasoning agent may learn the answer instead of performing the assessment.
-
-That would weaken the project.
-
-The Decision Gate should follow this chain:
-
-```text
-source evidence → finding → risk → verdict → remediation plan → re-audit
-```
-
-Not this chain:
-
-```text
-retrieved expected verdict → repeated conclusion
-```
-
-The first chain is evidence-grounded reasoning.
-
-The second chain is circular reasoning.
-
----
-
-## Relation to sample outputs
-
-Generated sample outputs are stored outside this folder:
-
-```text
-outputs/
-```
-
-Those files show what the Decision Gate produced during testing.
-
-They are useful for portfolio review and for comparing assessment behavior across the stored test cases.
-
-They are not part of the Foundry IQ source set.
-
-The source set should stay clean so the agent can be tested against evidence rather than against its own previous conclusions.
-
----
-
-## Production hardening path
-
-A production implementation would need stronger controls around source ingestion, evidence identity, retrieval scope and access control.
-
-Required hardening would include:
-
-- Microsoft Purview sensitivity labels
-- Azure RBAC
-- managed identities
-- scoped retrieval permissions
-- Azure AI Search / Foundry IQ metadata filters
-- evidence freshness checks
-- source versioning
-- ingestion validation logs
-- audit trail and run history
-- policy-driven access control
-- change management
-- security review
-
-The MVP uses Markdown evidence documents because they are practical for a focused portfolio implementation.
-
-A production version should enforce evidence identity, access scope and retrieval boundaries through platform controls, not only through document structure.
-
----
-
-## Synthetic data notice
-
-Kelvior Systems is a fictional enterprise simulation environment.
-
-All Kelvior Systems content is synthetic and created for educational, architectural, portfolio and demonstration purposes.
-
-No real confidential customer, employee, vendor or company information is included.
+Kelvior Systems and every document in this source set are synthetic. No real customer, employee, vendor or confidential organizational data is included.

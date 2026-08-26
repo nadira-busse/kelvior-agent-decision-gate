@@ -1,822 +1,179 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="1400"
-     height="1800"
-     viewBox="0 0 1400 1800"
-     role="img"
-     aria-labelledby="title desc">
-
-  <title id="title">Kelvior Agent Decision Gate </title>
-
-  <desc id="desc">
-    Architecture for the Kelvior Agent Decision Gate, showing
-    source evidence, Foundry IQ retrieval, Microsoft Foundry reasoning,
-    Evidence Pack output, and the external human decision process.
-  </desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Kelvior Agent Decision Gate architecture</title>
+  <desc id="desc">Source-controlled agent definitions are represented as retrieval-ready Markdown. Agent evidence, organizational evidence and the Evidence Source Manifest are retrieved through Foundry IQ. A Microsoft Foundry reasoning agent applies audit domains, decision rules and source traceability to produce an Agent Deployment Evidence Pack for human review and a deployment decision. Pre-ingestion validation is shown separately as a design boundary that was not implemented in the MVP.</desc>
 
   <defs>
     <style>
-      .page-title {
-        font: 700 34px Arial, Helvetica, sans-serif;
-        fill: #0f172a;
-      }
-
-      .section-title {
-        font: 700 18px Arial, Helvetica, sans-serif;
-        fill: #111827;
-      }
-
-      .box-title {
-        font: 700 15px Arial, Helvetica, sans-serif;
-        fill: #111827;
-      }
-
-      .body {
-        font: 13px Arial, Helvetica, sans-serif;
-        fill: #1f2937;
-      }
-
-      .small {
-        font: 12px Arial, Helvetica, sans-serif;
-        fill: #374151;
-      }
-
-      .tiny {
-        font: 10.5px Arial, Helvetica, sans-serif;
-        fill: #4b5563;
-      }
-
-      .center {
-        text-anchor: middle;
-      }
-
-      .left {
-        text-anchor: start;
-      }
-
-      .box {
-        rx: 14;
-        ry: 14;
-        stroke-width: 1.5;
-      }
-
-      .source {
-        fill: #f8fafc;
-        stroke: #64748b;
-        stroke-dasharray: 6 5;
-      }
-
-      .retrieval {
-        fill: #eff6ff;
-        stroke: #3b82f6;
-      }
-
-      .governance {
-        fill: #f0fdf4;
-        stroke: #4f9b5f;
-      }
-
-      .tracebox {
-        fill: #fff7ed;
-        stroke: #f59e0b;
-      }
-
-      .concept {
-        fill: #fffaf5;
-        stroke: #f97316;
-        stroke-dasharray: 8 6;
-      }
-
-      .implemented {
-        fill: #f5f3ff;
-        stroke: #8b5cf6;
-      }
-
-      .agent {
-        fill: #fffbea;
-        stroke: #d4a72c;
-      }
-
-      .output {
-        fill: #ecfdf5;
-        stroke: #0f9f8f;
-      }
-
-      .external {
-        fill: #fff1f2;
-        stroke: #ef476f;
-      }
-
-      .legend {
-        fill: #ffffff;
-        stroke: #cbd5e1;
-      }
-
-      .flow {
-        stroke: #1f2937;
-        stroke-width: 1.4;
-        fill: none;
-        marker-end: url(#arrow);
-      }
-
-      .trace {
-        stroke: #b45309;
-        stroke-width: 1.3;
-        stroke-dasharray: 6 5;
-        fill: none;
-        marker-end: url(#arrowTrace);
-      }
-
-      .boundary {
-        stroke: #4f46e5;
-        stroke-width: 1.5;
-        stroke-dasharray: 10 7;
-      }
+      .title { font: 700 30px Inter, Segoe UI, Arial, sans-serif; fill: #172033; }
+      .subtitle { font: 400 16px Inter, Segoe UI, Arial, sans-serif; fill: #526078; }
+      .section-label { font: 700 13px Inter, Segoe UI, Arial, sans-serif; letter-spacing: 1.5px; fill: #526078; }
+      .box-title { font: 700 18px Inter, Segoe UI, Arial, sans-serif; fill: #172033; }
+      .box-title-small { font: 700 15px Inter, Segoe UI, Arial, sans-serif; fill: #172033; }
+      .body { font: 400 14px Inter, Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .small { font: 400 12px Inter, Segoe UI, Arial, sans-serif; fill: #526078; }
+      .mono { font: 600 13px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #24324a; }
+      .center { text-anchor: middle; }
+      .left { text-anchor: start; }
+      .flow { fill: none; stroke: #34435c; stroke-width: 2.2; marker-end: url(#arrow); }
+      .association { fill: none; stroke: #718096; stroke-width: 2; stroke-dasharray: 7 6; }
     </style>
 
-    <marker
-      id="arrow"
-      markerWidth="8"
-      markerHeight="8"
-      refX="7"
-      refY="4"
-      orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#1f2937"/>
-    </marker>
-
-    <marker
-      id="arrowTrace"
-      markerWidth="8"
-      markerHeight="8"
-      refX="7"
-      refY="4"
-      orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#b45309"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34435c"/>
     </marker>
   </defs>
 
-  <rect width="1400" height="1800" fill="#ffffff"/>
-
-  <text x="625" y="48" class="page-title center">
-    Kelvior Agent Decision Gate 
-  </text>
-
-  <!-- ========================================================= -->
-  <!-- SOURCE ROW                                                -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="40"
-    y="95"
-    width="230"
-    height="120"
-    class="box source"/>
-
-  <text x="155" y="128" class="box-title center">
-    YAML agent definition
-  </text>
-
-  <text x="155" y="164" class="body center">
-    Source-controlled reference
-  </text>
-
-  <rect
-    x="320"
-    y="95"
-    width="270"
-    height="120"
-    class="box retrieval"/>
-
-  <text x="455" y="128" class="box-title center">
-    Agent evidence documents
-  </text>
-
-  <text x="455" y="156" class="body center">
-    Retrieval-ready Markdown
-  </text>
-
-  <text x="455" y="180" class="small center">
-    Purpose, scope, systems,
-  </text>
-
-  <text x="455" y="198" class="small center">
-    data, actions and controls
-  </text>
-
-  <rect
-  x="640"
-  y="95"
-  width="290"
-  height="120"
-  class="box governance"/>
-
-  <text x="785" y="122" class="box-title center">
-    Kelvior governance
-  </text>
-
-  <text x="785" y="142" class="box-title center">
-    and risk evidence
-  </text>
-
-  <text x="785" y="170" class="small center">
-  AI, data governance and security policy
-</text>
-
-<text x="785" y="188" class="small center">
-  Approval procedure and risk register
-</text>
-
-  <rect
-    x="960"
-    y="95"
-    width="230"
-    height="120"
-    class="box tracebox"/>
-
-  <text x="1075" y="128" class="box-title center">
-    Evidence Source Manifest
-  </text>
-
-  <text x="1075" y="158" class="body center">
-    Canonical document IDs
-  </text>
-
-  <text x="1075" y="180" class="body center">
-    and evidence roles
-  </text>
-
-  <!-- YAML to Markdown representation -->
-
-  <path
-    d="M270 155 L320 155"
-    class="flow"/>
-
-  <!-- ========================================================= -->
-  <!-- CURATED ASSESSMENT SOURCE SET                             -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="320"
-    y="265"
-    width="590"
-    height="100"
-    class="box retrieval"/>
-
-  <text x="615" y="297" class="section-title center">
-    Curated assessment source set
-  </text>
-
-  <text x="615" y="326" class="body center">
-    Evidence about the assessed agent + organizational requirements
-  </text>
-
-  <text x="615" y="348" class="small center">
-    Policies, controls, processes and risks
-  </text>
-
-  <path
-  d="M455 215 L515 265"
-  class="flow"/>
-
-  <path
-  d="M785 215 L715 265"
-  class="flow"/>
-
-  <!-- ========================================================= -->
-<!-- LEGEND — compact, right of traceability line               -->
-<!-- ========================================================= -->
-
-<rect
-  x="1110"
-  y="255"
-  width="220"
-  height="415"
-  class="box legend"/>
-
-<text x="1220" y="288" class="box-title center">
-  Legend
-</text>
-
-<!-- Source-controlled reference -->
-<rect
-  x="1135"
-  y="320"
-  width="18"
-  height="18"
-  class="source"/>
-
-<text x="1168" y="334" class="tiny left">
-  Source-controlled reference
-</text>
-
-<!-- Retrieval evidence -->
-<rect
-  x="1135"
-  y="365"
-  width="18"
-  height="18"
-  class="retrieval"/>
-
-<text x="1168" y="379" class="tiny left">
-  Retrieval evidence
-</text>
-
-<!-- Governance and risk evidence -->
-<rect
-  x="1135"
-  y="410"
-  width="18"
-  height="18"
-  class="governance"/>
-
-<text x="1168" y="424" class="tiny left">
-  Governance and risk evidence
-</text>
-
-<!-- Traceability support -->
-<rect
-  x="1135"
-  y="455"
-  width="18"
-  height="18"
-  class="tracebox"/>
-
-<text x="1168" y="469" class="tiny left">
-  Traceability support
-</text>
-
-<!-- Conceptual boundary -->
-<rect
-  x="1135"
-  y="500"
-  width="18"
-  height="18"
-  class="concept"/>
-
-<text x="1168" y="514" class="tiny left">
-  Conceptual boundary
-</text>
-
-<text x="1168" y="531" class="tiny left">
-  Not enforced in the MVP
-</text>
-
-<!-- Implemented MVP component -->
-<rect
-  x="1135"
-  y="555"
-  width="18"
-  height="18"
-  class="implemented"/>
-
-<text x="1168" y="569" class="tiny left">
-  Implemented MVP functionality
-</text>
-
-<!-- Generated output -->
-<rect
-  x="1135"
-  y="600"
-  width="18"
-  height="18"
-  class="output"/>
-
-<text x="1168" y="614" class="tiny left">
-  Generated output
-</text>
-
-<!-- Manual / external -->
-<rect
-  x="1135"
-  y="635"
-  width="18"
-  height="18"
-  class="external"/>
-
-<text x="1168" y="649" class="tiny left">
-  Manual / external
-</text>
-
-  <!-- ========================================================= -->
-  <!-- CONCEPTUAL INGESTION LAYER                                -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="282.5"
-    y="420"
-    width="665"
-    height="145"
-    class="box concept"/>
-
-  <text x="615" y="452" class="section-title center">
-    Ingestion Security and Ethics Layer
-  </text>
-
-  <text x="615" y="480" class="body center">
-    Conceptual control boundary — not enforced in this MVP
-  </text>
-
-  <text x="370" y="522" class="small center">
-    Sensitivity label validation
-  </text>
-
-  <text x="550" y="522" class="small center">
-    Allowed data scope validation
-  </text>
-
-  <text x="705" y="522" class="small center">
-    Input sanitization
-  </text>
-
-  <text x="855" y="522" class="small center">
-    Misuse-prevention checks
-  </text>
-
-  <path
-    d="M615 365 L615 420"
-    class="flow"/>
-
-  <!-- ========================================================= -->
-  <!-- FOUNDRY IQ KNOWLEDGE BASE                                 -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="395"
-    y="620"
-    width="440"
-    height="90"
-    class="box implemented"/>
-
-  <text x="615" y="651" class="section-title center">
-    Foundry IQ Knowledge Base
-  </text>
-
-  <text x="615" y="686" class="body center">
-    Indexed Kelvior evidence in Foundry IQ
-  </text>
-
-  <path
-    d="M615 565 L615 620"
-    class="flow"/>
-
-  <!-- ========================================================= -->
-  <!-- EVIDENCE RETRIEVAL LAYER                                  -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="395"
-    y="755"
-    width="440"
-    height="90"
-    class="box implemented"/>
-
-  <text x="615" y="786" class="section-title center">
-    Evidence retrieval layer
-  </text>
-
-  <text x="615" y="821" class="body center">
-    Retrieved Kelvior evidence
-  </text>
-
-  <path
-    d="M615 710 L615 755"
-    class="flow"/>
-
-  <!-- Manifest to retrieval only -->
-
-  <path
-    d="M1075 215 L1075 800 L835 800"
-    class="trace"/>
-
-  <text x="1000" y="780" class="small center">
-    canonical source identity
-  </text>
-
-  <!-- ========================================================= -->
-  <!-- MICROSOFT FOUNDRY REASONING AGENT                         -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="170"
-    y="890"
-    width="850"
-    height="330"
-    class="box agent"/>
-
-  <text x="595" y="923" class="section-title center">
-    Microsoft Foundry Reasoning Agent — Kelvior Agent Decision Gate
-  </text>
-
-  <rect
-  x="470"
-  y="945"
-  width="250"
-  height="64"
-  fill="#ffffff"
-  stroke="#94a3b8"
-  stroke-width="1.3"
-  rx="14"
-  ry="14"/>
-
-<text x="595" y="972" class="body center">
-  Retrieved evidence enters
-</text>
-
-<text x="595" y="992" class="body center">
-  the Decision Gate
-</text>
-
-  <path
-    d="M615 845 L615 890"
-    class="flow"/>
-
-  <!-- Audit domains -->
-
-  <rect
-  x="205"
-  y="1075"
-  width="230"
-  height="115"
-  class="box implemented"/>
-
-  <text x="320" y="1102" class="box-title center">
-    Audit domains
-  </text>
-
-  <text x="320" y="1130" class="small center">
-    Inventory 15% · Governance 25%
-  </text>
-
-  <text x="320" y="1150" class="small center">
-    Security 25% · Policy 20%
-  </text>
-
-  <text x="320" y="1170" class="small center">
-    Process 15%
-  </text>
-
-  <!-- Decision logic -->
-
-  <rect
-  x="480"
-  y="1075"
-  width="230"
-  height="115"
-  class="box implemented"/>
-
-  <text x="595" y="1102" class="box-title center">
-    Decision logic
-  </text>
-
-  <text x="595" y="1130" class="small center">
-    Mandatory blocking rules
-  </text>
-
-  <text x="595" y="1150" class="small center">
-    Weighted score · score caps
-  </text>
-
-  <text x="595" y="1170" class="small center">
-    Risk assessment
-  </text>
-
-  <!-- Evidence traceability -->
-
-  <rect
-  x="755"
-  y="1075"
-  width="230"
-  height="115"
-  class="box implemented"/>
-
-  <text x="870" y="1102" class="box-title center">
-    Evidence traceability
-  </text>
-
-  <text x="870" y="1130" class="small center">
-    Section 9 source references
-  </text>
-
-  <text x="870" y="1150" class="small center">
-    Manifest-based document IDs
-  </text>
-
-  <text x="870" y="1170" class="small center">
-    Evidence roles
-  </text>
-
-  <path
-    d="M595 1011 L320 1075"
-    class="flow"/>
-
-  <path
-    d="M595 1011 L595 1075"
-    class="flow"/>
-
-  <path
-    d="M595 1011 L870 1075"
-    class="flow"/>
-
-  <!-- Manifest to traceability only -->
-
-  <path
-    d="M1075 800 L1075 1135 L1022 1135"
-    class="trace"/>
-
-  <!-- ========================================================= -->
-  <!-- AGENT DEPLOYMENT EVIDENCE PACK                            -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="85"
-    y="1270"
-    width="1020"
-    height="175"
-    class="box output"/>
-
-  <text x="595" y="1302" class="section-title center">
-    Agent Deployment Evidence Pack — 14 sections — generated output
-  </text>
-
-  <rect
-    x="110"
-    y="1340"
-    width="225"
-    height="80"
-    class="box output"/>
-
-  <text x="222.5" y="1365" class="box-title center">
-    Deployment-readiness verdict
-  </text>
-
-  <text x="222.5" y="1392" class="small center">
-    GO / CONDITIONAL GO /
-  </text>
-
-  <text x="222.5" y="1410" class="small center">
-    REMEDIATE / BLOCK
-  </text>
-
-  <rect
-    x="355"
-    y="1340"
-    width="225"
-    height="80"
-    class="box output"/>
-
-  <text x="467.5" y="1365" class="box-title center">
-    Required remediation plan
-  </text>
-
-  <text x="467.5" y="1392" class="small center">
-    Gaps, actions, owners and target dates
-  </text>
-
-  <text x="467.5" y="1410" class="small center">
-    Re-audit triggers
-  </text>
-
-  <rect
-    x="600"
-    y="1340"
-    width="225"
-    height="80"
-    class="box output"/>
-
-  <text x="712.5" y="1365" class="box-title center">
-    Human approval checklist
-  </text>
-
-  <text x="712.5" y="1392" class="small center">
-    Review items for
-  </text>
-
-  <text x="712.5" y="1410" class="small center">
-    human decision-makers
-  </text>
-
-  <rect
-    x="845"
-    y="1340"
-    width="235"
-    height="80"
-    class="box output"/>
-
-  <text x="962.5" y="1365" class="box-title center">
-    Re-audit recommendation
-  </text>
-
-  <text x="962.5" y="1392" class="small center">
-    Conditions and frequency
-  </text>
-
-  <text x="962.5" y="1410" class="small center">
-    for the next assessment
-  </text>
-
-  <path
-    d="M320 1190 L320 1270"
-    class="flow"/>
-
-  <path
-    d="M595 1190 L595 1270"
-    class="flow"/>
-
-  <path
-    d="M870 1190 L870 1270"
-    class="flow"/>
-
-  <!-- ========================================================= -->
-  <!-- MVP SYSTEM BOUNDARY                                       -->
-  <!-- ========================================================= -->
-
-  <line
-  x1="30"
-  y1="1495"
-  x2="385"
-  y2="1495"
-  class="boundary"/>
-
-<line
-  x1="810"
-  y1="1495"
-  x2="1370"
-  y2="1495"
-  class="boundary"/>
-
-<rect
-  x="385"
-  y="1476"
-  width="410"
-  height="38"
-  fill="#ffffff"/>
-
-<text
-  x="490"
-  y="1500"
-  class="box-title center"
-  fill="#4f46e5">
-  MVP SYSTEM BOUNDARY
-</text>
-
-<text
-  x="700"
-  y="1500"
-  class="box-title center"
-  fill="#4f46e5">
-  implementation ends here
-</text>
-
-<path
-  d="M595 1445 L595 1476"
-  stroke="#1f2937"
-  stroke-width="1.4"
-  fill="none"/>
-
-  <!-- ========================================================= -->
-  <!-- EXTERNAL HUMAN REVIEW                                     -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="340"
-    y="1535"
-    width="510"
-    height="82"
-    class="box external"/>
-
-  <text x="595" y="1572" class="section-title center">
-    External human review
-  </text>
-
-  <text x="595" y="1598" class="body center">
-    May request additional evidence or remediation
-  </text>
-
-  <path
-    d="M595 1445 L595 1535"
-    class="flow"/>
-
-  <!-- ========================================================= -->
-  <!-- ORGANIZATIONAL DEPLOYMENT DECISION                        -->
-  <!-- ========================================================= -->
-
-  <rect
-    x="340"
-    y="1640"
-    width="510"
-    height="82"
-    class="box external"/>
-
-  <text x="595" y="1680" class="section-title center">
-    Organizational deployment decision
-  </text>
-
-  <text x="595" y="1706" class="body center">
-    Final decision according to internal governance
-  </text>
-
-  <path
-    d="M595 1617 L595 1640"
-    class="flow"/>
+  <rect width="1400" height="900" fill="#f8fafc"/>
 
+  <text x="60" y="58" class="title left">Kelvior Agent Decision Gate</text>
+  <text x="60" y="88" class="subtitle left">Evidence-grounded assessment before an AI agent is deployed</text>
+
+  <text x="235" y="132" class="section-label center">ASSESSMENT SOURCES</text>
+  <text x="645" y="132" class="section-label center">RETRIEVAL</text>
+  <text x="1085" y="132" class="section-label center">ASSESSMENT</text>
+
+  <!-- Source-controlled definition -->
+  <rect x="60" y="155" width="350" height="105" rx="14"
+        fill="#ffffff" stroke="#718096" stroke-width="1.6"
+        stroke-dasharray="7 5"/>
+
+  <text x="85" y="188" class="box-title-small left">YAML agent definition</text>
+  <text x="85" y="211" class="body left">Structured description of the agent</text>
+  <text x="85" y="233" class="body left">being assessed</text>
+
+  <!-- Foundry IQ source set -->
+  <rect x="60" y="300" width="350" height="285" rx="16"
+        fill="#eef6ff" stroke="#4f86e8" stroke-width="1.8"/>
+
+  <text x="235" y="337" class="box-title center">Foundry IQ upload set</text>
+
+  <rect x="82" y="360" width="306" height="58" rx="10"
+        fill="#ffffff" stroke="#91b6f2"/>
+
+  <text x="100" y="384" class="box-title-small left">Agent evidence</text>
+  <text x="100" y="405" class="small left">Retrieval-ready Markdown representation</text>
+
+  <rect x="82" y="435" width="306" height="64" rx="10"
+        fill="#f7fbff" stroke="#91b6f2"/>
+
+  <text x="100" y="459" class="box-title-small left">Organizational evidence</text>
+  <text x="100" y="480" class="small left">Enterprise context, policies, approval procedure</text>
+  <text x="100" y="496" class="small left">and risk register</text>
+
+  <rect x="82" y="510" width="306" height="52" rx="10"
+        fill="#fff8eb" stroke="#e8a43a"/>
+
+  <text x="100" y="533" class="box-title-small left">Evidence Source Manifest</text>
+  <text x="100" y="553" class="small left">Canonical document IDs and evidence roles</text>
+
+  <!-- YAML to agent evidence -->
+  <path d="M 370 260 L 370 300" class="flow"/>
+
+  <!-- Foundry IQ -->
+  <rect x="520" y="270" width="250" height="180" rx="16"
+        fill="#f4f1ff" stroke="#7c5ce5" stroke-width="1.8"/>
+
+  <text x="645" y="312" class="box-title center">Foundry IQ</text>
+  <text x="645" y="341" class="body center">Knowledge base and</text>
+  <text x="645" y="363" class="body center">evidence retrieval</text>
+
+  <line x1="558" y1="387" x2="732" y2="387" stroke="#c7baf3"/>
+
+  <text x="645" y="414" class="small center">Retrieves agent facts, requirements</text>
+  <text x="645" y="433" class="small center">and source identities</text>
+
+  <!-- Main source flow -->
+  <path d="M 410 442 L 483 442 L 483 360 L 515 360" class="flow"/>
+
+  <!-- Conceptual boundary outside the active runtime flow -->
+  <rect x="500" y="510" width="290" height="125" rx="14"
+        fill="#ffffff" stroke="#718096" stroke-width="1.8"
+        stroke-dasharray="7 6"/>
+
+  <text x="645" y="542" class="box-title-small center">Pre-ingestion validation</text>
+  <text x="645" y="566" class="body center">Design boundary only</text>
+  <text x="645" y="589" class="small center">Data scope · sensitivity · sanitization</text>
+  <text x="645" y="608" class="small center">Not implemented in the MVP</text>
+
+  <path d="M 500 551 C 455 535, 455 475, 500 443" class="association"/>
+
+  <!-- Reasoning agent -->
+  <rect x="830" y="155" width="510" height="410" rx="18"
+        fill="#faf8ff" stroke="#7c5ce5" stroke-width="1.8"/>
+
+  <text x="1085" y="195" class="box-title center">Microsoft Foundry reasoning agent</text>
+  <text x="1085" y="221" class="body center">Kelvior Agent Decision Gate</text>
+
+  <rect x="865" y="250" width="440" height="58" rx="11"
+        fill="#ffffff" stroke="#b7c1d1"/>
+
+  <text x="1085" y="276" class="box-title-small center">Retrieved evidence enters the assessment</text>
+  <text x="1085" y="297" class="small center">Source set excludes expected verdicts and previous outputs</text>
+
+  <rect x="865" y="335" width="130" height="165" rx="12"
+        fill="#f4f1ff" stroke="#8d70ea"/>
+
+  <text x="930" y="365" class="box-title-small center">Audit domains</text>
+  <text x="930" y="393" class="small center">Inventory</text>
+  <text x="930" y="414" class="small center">Governance</text>
+  <text x="930" y="435" class="small center">Security</text>
+  <text x="930" y="456" class="small center">Policy</text>
+  <text x="930" y="477" class="small center">Process</text>
+
+  <rect x="1020" y="335" width="130" height="165" rx="12"
+        fill="#f4f1ff" stroke="#8d70ea"/>
+
+  <text x="1085" y="365" class="box-title-small center">Decision rules</text>
+  <text x="1085" y="397" class="small center">Weighted score</text>
+  <text x="1085" y="420" class="small center">Score caps</text>
+  <text x="1085" y="443" class="small center">Blocking rules</text>
+  <text x="1085" y="466" class="small center">Risk assessment</text>
+  <text x="1085" y="487" class="small center">Misuse checks</text>
+
+  <rect x="1175" y="335" width="130" height="165" rx="12"
+        fill="#fff8eb" stroke="#e8a43a"/>
+
+  <text x="1240" y="365" class="box-title-small center">Traceability</text>
+  <text x="1240" y="397" class="small center">Source references</text>
+  <text x="1240" y="420" class="small center">Document IDs</text>
+  <text x="1240" y="443" class="small center">Evidence roles</text>
+  <text x="1240" y="466" class="small center">Risk IDs</text>
+
+  <!-- Foundry IQ to reasoning agent -->
+  <path d="M 770 360 L 800 360 L 800 267 L 827 267" class="flow"/>
+
+  <!-- Evidence Pack -->
+  <rect x="830" y="650" width="510" height="125" rx="16"
+        fill="#ecfbf5" stroke="#20a47b" stroke-width="1.8"/>
+
+  <text x="1085" y="686" class="box-title center">Agent Deployment Evidence Pack</text>
+  <text x="1085" y="711" class="body center">14-section generated assessment</text>
+  <text x="1085" y="740" class="small center">Verdict · remediation · human approval checklist</text>
+  <text x="1085" y="759" class="small center">Re-audit recommendation</text>
+
+  <path d="M 1085 565 L 1085 640" class="flow"/>
+
+  <!-- External review and decision -->
+  <rect x="830" y="825" width="220" height="50" rx="14"
+        fill="#fff1f3" stroke="#df5c73" stroke-width="1.8"/>
+
+  <text x="940" y="856" class="box-title-small center">Human review</text>
+
+  <rect x="1090" y="825" width="250" height="50" rx="14"
+        fill="#fff1f3" stroke="#df5c73" stroke-width="1.8"/>
+
+  <text x="1215" y="847" class="box-title-small center">Organizational deployment</text>
+  <text x="1215" y="865" class="box-title-small center">decision</text>
+
+  <path d="M 940 775 L 940 815" class="flow"/>
+  <path d="M 1050 850 L 1080 850" class="flow"/>
+
+  <!-- System boundary -->
+  <line x1="835" y1="800" x2="1340" y2="800"
+        stroke="#94a3b8" stroke-width="1.5"
+        stroke-dasharray="7 6"/>
+
+  <rect x="990" y="789" width="220" height="22" fill="#f8fafc"/>
+
+  <text x="1100" y="804" class="small center">Kelvior ends with the Evidence Pack</text>
 </svg>

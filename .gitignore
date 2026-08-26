@@ -81,6 +81,9 @@ local_outputs/
 scratch/
 drafts/
 
+# Local AI tooling
+.claude/
+
 # Do not commit private source documents unless explicitly intended
 private/
 internal/
