@@ -39,7 +39,7 @@ Kelvior uses two evidence groups.
 
 **Organizational evidence** defines what that agent must satisfy. The synthetic Kelvior source set contains AI, data-governance and security policies, an approval procedure and a risk register.
 
-The YAML agent definitions and the retrieval-ready Markdown files have different responsibilities. YAML keeps each agent definition inspectable in source control. Foundry IQ retrieves from the corresponding Markdown representation. Expected verdicts and generated Evidence Packs are excluded from the retrieval source set, so the agent cannot retrieve a prepared answer instead of performing the assessment.
+The YAML agent definitions and the retrieval-ready Markdown files have different responsibilities. YAML keeps each agent definition inspectable in source control. Foundry IQ retrieves from the corresponding Markdown representation. Expected verdicts and generated Evidence Packs are excluded from the retrieval source set. The agent performs its assessment using the retrieved evidence and the defined assessment rules.
 
 The complete upload set and the relation between YAML and Markdown are documented in the [`foundry_iq_sources` guide](../foundry_iq_sources/README.md).
 
@@ -97,4 +97,4 @@ The Evidence Pack includes a human approval checklist and re-assessment recommen
 | Intentionally external | Human review and the organizational deployment decision. |
 | Not implemented | Live identity or access enforcement, automated approval execution, production monitoring integrations and connections to operational CRM, ERP, HR or ITSM systems. |
 
-Kelvior Systems, its policies, risks, agent definitions and assessment evidence are synthetic. The five stored Evidence Packs in [`outputs/`](../outputs/) were generated during MVP testing.
+Kelvior Systems, its policies, risks, agent definitions and assessment evidence are synthetic. The five stored Evidence Packs in [`outputs/`](../outputs/) originate from MVP testing. Some were revised afterwards.

@@ -53,7 +53,7 @@ Each finding must be grounded in the supplied Kelvior sources. Risk IDs must com
 
 ## Five test cases
 
-I tested the MVP with five agents that differ in purpose, data sensitivity, permissions and control maturity. All stored Evidence Packs were generated during this testing.
+I tested the MVP with five agents that differ in purpose, data sensitivity, permissions and control maturity. All stored Evidence Packs originate from this testing.
 
 | Agent | Observed verdict | Why the case matters | Output |
 | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ The repository separates the assessment definition, retrieval sources and observ
 - [`agent_definitions/`](agent_definitions/) contains the source-controlled YAML definition for each test agent.
 - [`foundry_iq_sources/`](foundry_iq_sources/) contains the retrieval-ready organizational requirements and agent evidence uploaded to Foundry IQ.
 - [`foundry_iq_sources/00_evidence_source_manifest.md`](foundry_iq_sources/00_evidence_source_manifest.md) defines canonical document identities and evidence roles for source traceability.
-- [`outputs/`](outputs/) contains the Evidence Packs produced during MVP testing.
+- [`outputs/`](outputs/) contains the historical Evidence Packs from MVP testing.
 - [`docs/architecture_overview.md`](docs/architecture_overview.md) explains the component responsibilities, design decisions and MVP boundary.
 
 The YAML files are the source-controlled agent definitions. Foundry IQ retrieved from the corresponding Markdown evidence, not directly from YAML. Expected verdicts and sample outputs were excluded from the retrieval source set so that the assessment would not retrieve its intended answer.
@@ -82,7 +82,7 @@ The YAML files are the source-controlled agent definitions. Foundry IQ retrieved
 
 The hackathon implementation and its test phase are complete. I keep this repository as the inspectable source artifact rather than as a hosted service.
 
-All five Evidence Packs were generated during MVP testing. Some do not follow every wording or structural rule in the current instruction exactly, so I preserve them as historical test outputs rather than presenting them as a current automated regression suite.
+All five Evidence Packs originate from MVP testing. Some were revised afterwards. Some do not follow every wording or structural rule in the current instruction exactly, so I preserve them as historical test outputs rather than presenting them as a current automated regression suite.
 
 I removed the cloud resources after testing. The repository retains the instruction, source corpus, agent definitions, architecture and generated Evidence Packs.
 
